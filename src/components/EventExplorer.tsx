@@ -2,18 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import type { EventCard } from "@/lib/events";
 
-type EventItem = {
-  id: string;
-  title: string;
-  category: string;
-  date: string;
-  location: string;
-  description: string;
-  image: string;
-};
-
-export default function EventExplorer({ events }: { events: EventItem[] }) {
+export default function EventExplorer({ events }: { events: EventCard[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const categories = ["All", ...Array.from(new Set(events.map((event) => event.category)))];

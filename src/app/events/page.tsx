@@ -1,7 +1,8 @@
-import events from "@/data/events.json";
 import EventExplorer from "@/components/EventExplorer";
+import { getEventCards } from "@/lib/events";
 
 export default function EventsPage() {
+  const events = getEventCards();
   return (
     <>
       <section className="page-banner">
